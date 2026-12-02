@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ChunkConfig
   m_EditorClassIdentifier: 
   _initialMoveSpeed: 8
-  _maxMoveSpeed: 30
-  _speedIncreasePerSecond: 0.5
+  _maxMoveSpeed: 40
+  _speedIncreasePerSecond: 0.2
   _recycleDistance: 40

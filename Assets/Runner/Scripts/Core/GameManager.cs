@@ -8,12 +8,12 @@ public class GameManager : MonoBehaviour
 
     private void OnEnable()
     {
-        Obstacle.OnPlayerHit += HandlePlayerHit;
+        PlayerObstacleDetector.OnPlayerHitObstacle += HandlePlayerHit;
     }
 
     private void OnDisable()
     {
-        Obstacle.OnPlayerHit -= HandlePlayerHit;
+        PlayerObstacleDetector.OnPlayerHitObstacle -= HandlePlayerHit;
     }
 
     private void HandlePlayerHit()

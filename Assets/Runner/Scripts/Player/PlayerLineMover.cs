@@ -3,11 +3,20 @@ using UnityEngine;
 public class PlayerLineMover : MonoBehaviour
 {
     [SerializeField] private Animator _animator;
+    [SerializeField] private float _baseAnimSpeed = 1f;
+    [SerializeField] private float _maxAnimSpeed = 2f;
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Transform _characterModelTransform;
     [SerializeField] private PlayerConfig _playerConfig;
 
+    private float _speedTimer;
+
+    private float _elapsedTime;
+
+    private float _animSpeed;
+
     private int _currentLaneIndex = 1;
+
     private float _verticalVelocity;
 
     private void OnEnable()
@@ -22,10 +31,17 @@ public class PlayerLineMover : MonoBehaviour
         PlayerSwipeInput.OnSwipeUp -= TryJump;
     }
 
+    void Awake()
+    {
+        _elapsedTime = 0f;
+        _animSpeed = 1f;
+    }
+
     private void Update()
     {
         ApplyGravity();
         Move();
+        UpdateAnimSpeed();
     }
 
     private void Move()
@@ -72,5 +88,21 @@ public class PlayerLineMover : MonoBehaviour
         _currentLaneIndex += direction.ToLaneDelta();
 
         _currentLaneIndex = Mathf.Clamp(_currentLaneIndex, 0, _playerConfig.LaneXPositions.Length - 1);
+    }
+
+    private void UpdateAnimSpeed()
+    {
+        _speedTimer += Time.deltaTime;
+
+        if (_speedTimer >= 10f)
+        {
+            _speedTimer -= 10f;
+
+            if (_animator.GetCurrentAnimatorStateInfo(0).IsName("RemRun"))
+                _animSpeed = Mathf.Min(_animSpeed + 0.1f, 2f);
+        }
+
+        bool isRunning = _animator.GetCurrentAnimatorStateInfo(0).IsName("RemRun");
+        _animator.speed = isRunning ? _animSpeed : 1f;
     }
 }

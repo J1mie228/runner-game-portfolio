@@ -6,16 +6,37 @@ public class ChunkMover : MonoBehaviour
 {
     [SerializeField] private ChunkConfig _chunkConfig;
     [SerializeField] private Transform _playerTransform;
-    [SerializeField] private List<Chunk> _chunks;
 
+    private List<Chunk> _chunks = new List<Chunk>();
     private float _elapsedTime;
     private float _currentMoveSpeed;
+
+    public float CurrentMoveSpeed => _currentMoveSpeed;
+
+    void OnEnable()
+    {
+        Chunk.OnChunkSpawned += AddChunkToList;
+    }
+
+    void OnDisable()
+    {
+        Chunk.OnChunkSpawned -= AddChunkToList;
+    }
 
     private void Awake()
     {
         _elapsedTime = 0f;
         _currentMoveSpeed = _chunkConfig.InitialMoveSpeed;
     }
+
+    private void Start()
+{
+    // Если чанки не успели зарегистрироваться через событие, ищем их принудительно
+    if (_chunks.Count == 0)
+    {
+        _chunks.AddRange(FindObjectsByType<Chunk>(FindObjectsSortMode.None));
+    }
+}
 
     private void Update()
     {
@@ -60,6 +81,11 @@ public class ChunkMover : MonoBehaviour
             farthestChunkZ + recycledChunk.Length);
 
         recycledChunk.OnRecycled();
+    }
+
+    private void AddChunkToList(Chunk chunk)
+    {
+        _chunks.Add(chunk);
     }
 }
 

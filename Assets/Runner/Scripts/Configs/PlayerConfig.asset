@@ -18,5 +18,5 @@ MonoBehaviour:
   - 2
   _laneChangeSpeed: 12
   _jumpHeight: 1.5
-  _gravity: -20
+  _gravity: -25
   _swipeThreshold: 30

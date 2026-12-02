@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5205948619821518320}
   - component: {fileID: 5898077591196400998}
   - component: {fileID: 1798635712808094282}
-  - component: {fileID: 7184406367171939753}
   m_Layer: 0
   m_Name: Chunk
   m_TagString: Untagged
@@ -65,7 +64,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _chunkLength: 60
   _decorRandomizer: {fileID: 1798635712808094282}
-  _obstaclePlacer: {fileID: 7184406367171939753}
 --- !u!114 &1798635712808094282
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90,28 +88,23 @@ MonoBehaviour:
   - {fileID: 5541043928981993265}
   _activeProbability: 0.6
   _minimumActiveElements: 5
---- !u!114 &7184406367171939753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 101852754818717830}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90aa09d7602ad6b42a8739ecf8944444, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _laneXPositions:
-  - -2
-  - 0
-  - 2
-  _minZ: 5
-  _maxZ: 25
-  _obstaclePrefabs:
-  - {fileID: 5714787670728143310, guid: 20035057d0d064d4e83f361452edb655, type: 3}
-  _minObstacles: 20
-  _maxObstacles: 50
+  _obstacleElements:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _obstacleSpawnChance: 0.4
 --- !u!1 &749101240676757588
 GameObject:
   m_ObjectHideFlags: 0
