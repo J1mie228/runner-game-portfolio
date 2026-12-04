@@ -24,6 +24,11 @@ public class HUDController : MonoBehaviour
         ScoreByDistance.OnScoreChanged -= UpdateScoreText;
     }
 
+    void Awake()
+    {
+        _coinsText.text = PlayerPrefs.GetInt("Coins", 0).ToString();
+    }
+
     private void UpdateCoinsText(int amount)
     {
         _coinsText.text = amount.ToString();

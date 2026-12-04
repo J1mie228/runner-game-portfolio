@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    [SerializeField] private CoinManager _coinManager;
     private bool _isGameOver;
 
     private void OnEnable()
@@ -23,6 +24,8 @@ public class GameManager : MonoBehaviour
 
         _isGameOver = true;
         Debug.Log("Game Over");
+
+        SaveManager.Instance.SaveCoins(_coinManager.TotalCoins);
 
         Time.timeScale = 0f;
     }

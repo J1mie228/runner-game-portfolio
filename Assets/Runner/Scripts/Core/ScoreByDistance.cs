@@ -17,6 +17,11 @@ public class ScoreByDistance : MonoBehaviour
 
     public static event Action<int, int> OnScoreChanged;
 
+    void Awake()
+    {
+        _recordScore = PlayerPrefs.GetInt("Record", 0);
+    }
+
     private void Update()
     {
         if (_chunkMover == null) return;
@@ -45,5 +50,6 @@ public class ScoreByDistance : MonoBehaviour
             _recordScore = _totalScore;
          
         OnScoreChanged?.Invoke(_totalScore, _recordScore);
+        SaveManager.Instance.SaveRecord(_totalScore, _recordScore);
     }
 }
