@@ -2,7 +2,7 @@
 - Project name: Runner
 - Unity version: Unity 2022.3.59f1
 - Active game object:
-  - Name: Player
-  - Tag: Player
-  - Layer: Default
+  - Name: ScoreText
+  - Tag: Untagged
+  - Layer: UI
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

@@ -17,9 +17,15 @@ public class PlayerObstacleDetector : MonoBehaviour
 
     void Update()
     {
-        Vector3 origin = transform.position + Vector3.up * (_controller.height / 2);
+        float yOffset = (_controller.height / 2) - 1.5f; 
+
+        Vector3 origin = transform.position + Vector3.up * yOffset;
 
         float sphereRadius = _controller.radius * 0.09f;
+
+        Debug.DrawLine(origin, origin + Vector3.forward * _rayCastDistance, Color.red);
+    
+        Debug.DrawRay(origin, Vector3.forward * _rayCastDistance, Color.green);
 
         if(Physics.SphereCast(origin, sphereRadius, Vector3.forward, out RaycastHit hit, _rayCastDistance, _obstacleLayer))
         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,6 +13,8 @@ public class ChunkMover : MonoBehaviour
     private float _currentMoveSpeed;
 
     public float CurrentMoveSpeed => _currentMoveSpeed;
+
+    public static event Action OnChunkRecycled;
 
     void OnEnable()
     {
@@ -31,7 +34,6 @@ public class ChunkMover : MonoBehaviour
 
     private void Start()
 {
-    // Если чанки не успели зарегистрироваться через событие, ищем их принудительно
     if (_chunks.Count == 0)
     {
         _chunks.AddRange(FindObjectsByType<Chunk>(FindObjectsSortMode.None));
@@ -81,6 +83,7 @@ public class ChunkMover : MonoBehaviour
             farthestChunkZ + recycledChunk.Length);
 
         recycledChunk.OnRecycled();
+        OnChunkRecycled?.Invoke();
     }
 
     private void AddChunkToList(Chunk chunk)

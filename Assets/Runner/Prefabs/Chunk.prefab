@@ -88,23 +88,6 @@ MonoBehaviour:
   - {fileID: 5541043928981993265}
   _activeProbability: 0.6
   _minimumActiveElements: 5
-  _obstacleElements:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _obstacleSpawnChance: 0.4
 --- !u!1 &749101240676757588
 GameObject:
   m_ObjectHideFlags: 0
